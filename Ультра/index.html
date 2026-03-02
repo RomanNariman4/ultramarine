@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лендинг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Caveat', cursive;
+      letter-spacing: 0.02em;
+      image-rendering: -webkit-optimize-contrast;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    /* Лёгкий градиент слева, чтобы текст не сливался с фоном */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.65) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Слой фона с улучшенным рендерингом для Retina/высокого DPI */
+    @media (-webkit-min-device-pixel-ratio: 1.25), (min-resolution: 120dpi) {
+      body {
+        image-rendering: auto;
+        image-rendering: high-quality;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 3rem 4rem;
+      max-width: 1200px;
+    }
+
+    .content {
+      width: 100%;
+    }
+
+    /* Волнистое синее подчёркивание под заголовками блоков */
+    .wave-underline {
+      position: relative;
+      padding-bottom: 0.9rem;
+    }
+
+    .wave-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M0 9 Q30 0 60 9 Q90 18 120 9' stroke='%231e3a8a' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat-x left bottom;
+      background-size: 120px 18px;
+    }
+
+    .intro-block {
+      max-width: 640px;
+    }
+
+    .intro-block h1 {
+      /* Варианты: 'Cormorant Garamond' | 'Playfair Display' | 'Lora' | 'Raleway' */
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      line-height: 1.3;
+      margin-bottom: 2rem;
+    }
+
+    .intro-block .btn-record {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 2rem;
+    }
+
+    .intro-block .btn-record:hover {
+      background: #1e40a0;
+    }
+
+    .intro-block .subtitle {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .intro-block .btn-price {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .intro-block .btn-price:hover {
+      background: #1e40a0;
+    }
+
+    .intro-block .btn-price .brand-name {
+      color: #fff;
+    }
+
+    .brand-name {
+      color: #1e3a8a;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .about-block {
+      max-width: 640px;
+      margin-top: 4rem;
+    }
+
+    .about-block h2.wave-underline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-block p {
+      font-size: 1.45rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .about-block .about-intro {
+      font-weight: 700;
+    }
+
+    .about-block .lead {
+      color: #222;
+    }
+
+    .about-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-block ol {
+      margin: 0 0 1rem 1.25rem;
+      padding: 0;
+    }
+
+    .about-block ol li {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-block ul {
+      margin: 0 0 1rem 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .about-block ul li {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 0.75rem;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .about-block ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.4em;
+      width: 15px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 70% 70% at 30% 30%, rgba(100, 180, 200, 0.9), #1e3a8a 40%, #0f1d4a);
+      box-shadow: 0 0 0 1px rgba(180, 190, 200, 0.9);
+    }
+
+    .about-block ul li {
+      padding-left: 1.5rem;
+    }
+
+    .masters-block {
+      max-width: 640px;
+      margin-top: 4rem;
+    }
+
+    .masters-block h2.wave-underline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .masters-block p {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .masters-block .master-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: #1e3a8a;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-block {
+      max-width: 640px;
+      margin-top: 4rem;
+    }
+
+    .trust-block h2.wave-underline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+    }
+
+    .trust-block p {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .price-includes-block {
+      max-width: 640px;
+      margin-top: 4rem;
+    }
+
+    .price-includes-block h2.wave-underline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .price-includes-block ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .price-includes-block ul li {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .price-includes-block ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.4em;
+      width: 15px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse 70% 70% at 30% 30%, rgba(100, 180, 200, 0.9), #1e3a8a 40%, #0f1d4a);
+      box-shadow: 0 0 0 1px rgba(180, 190, 200, 0.9);
+    }
+
+    .price-includes-block ul li {
+      padding-left: 1.5rem;
+    }
+
+    .legal-links-block {
+      max-width: 640px;
+      margin-top: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .legal-links-block a {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      background: rgba(30, 58, 138, 0.12);
+      color: #1e3a8a;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .legal-links-block a:hover {
+      background: rgba(30, 58, 138, 0.2);
+    }
+
+    .contact-block {
+      max-width: 640px;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-block p {
+      font-size: 1.35rem;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-block a {
+      color: #666;
+      text-decoration: underline;
+    }
+
+    .contact-block a:hover {
+      color: #1e3a8a;
+    }
+
+    .contact-block .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .contact-block .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #666;
+      font-size: 1.25rem;
+    }
+
+    .contact-block .social-link:hover {
+      color: #1e3a8a;
+    }
+
+    .contact-block .social-link:hover svg {
+      fill: #1e3a8a;
+    }
+
+    .contact-block .social-link svg {
+      width: 24px;
+      height: 24px;
+      fill: #666;
+      transition: fill 0.2s;
+      flex-shrink: 0;
+    }
+
+    .contact-block .map-wrap {
+      position: relative;
+      margin-top: 1.25rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-block .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
+      pointer-events: none;
+    }
+
+    .contact-block .map-wrap .map-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .contact-block .map-link {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      text-decoration: underline;
+    }
+
+    /* Планшеты */
+    @media (max-width: 1024px) {
+      .page {
+        padding: 2rem 2rem;
+      }
+      .intro-block,
+      .about-block,
+      .masters-block,
+      .trust-block,
+      .price-includes-block,
+      .legal-links-block,
+      .contact-block {
+        max-width: 100%;
+      }
+      .intro-block h1 {
+        font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      }
+      .contact-block .map-wrap iframe {
+        height: 240px;
+      }
+    }
+
+    /* Мобильные и маленькие планшеты */
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+      }
+      body::before {
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.7) 55%, transparent 85%);
+      }
+      .page {
+        padding: 1.5rem 1.25rem;
+      }
+      .intro-block h1 {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+        margin-bottom: 1.5rem;
+      }
+      .intro-block .btn-record,
+      .intro-block .btn-price {
+        display: block;
+        text-align: center;
+        padding: 0.75rem 1.5rem;
+        font-size: 1.35rem;
+        margin-bottom: 1.5rem;
+      }
+      .intro-block .subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .about-block h2.wave-underline,
+      .masters-block h2.wave-underline,
+      .trust-block h2.wave-underline {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+      }
+      .about-block,
+      .masters-block,
+      .trust-block {
+        margin-top: 3rem;
+      }
+      .about-block p,
+      .about-block ol li,
+      .about-block ul li,
+      .masters-block p,
+      .trust-block p,
+      .price-includes-block ul li {
+        font-size: 1.25rem;
+      }
+      .about-block h3 {
+        font-size: 1.4rem;
+      }
+      .masters-block .master-name {
+        font-size: 1.35rem;
+      }
+      .price-includes-block h2.wave-underline {
+        font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      }
+      .legal-links-block {
+        flex-direction: column;
+        margin-top: 3rem;
+      }
+      .legal-links-block a {
+        display: block;
+        text-align: center;
+        padding: 0.85rem 1rem;
+      }
+      .contact-block {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+      }
+      .contact-block p {
+        font-size: 1.2rem;
+      }
+      .contact-block .social-links {
+        gap: 0.75rem;
+      }
+      .contact-block .social-link {
+        font-size: 1.15rem;
+      }
+      .contact-block .map-wrap iframe {
+        height: 220px;
+      }
+      .contact-block .map-wrap {
+        margin-top: 1rem;
+      }
+      .wave-underline::after {
+        height: 14px;
+        background-size: 100px 14px;
+      }
+    }
+
+    /* Телефоны */
+    @media (max-width: 480px) {
+      .nowrap {
+        white-space: normal;
+      }
+      .page {
+        padding: 1rem 1rem;
+      }
+      .intro-block h1 {
+        font-size: clamp(1.35rem, 7vw, 1.9rem);
+      }
+      .intro-block .btn-record,
+      .intro-block .btn-price {
+        padding: 0.85rem 1.25rem;
+        font-size: 1.25rem;
+      }
+      .intro-block .subtitle {
+        font-size: 1.35rem;
+      }
+      .about-block p,
+      .about-block ol li,
+      .about-block ul li,
+      .masters-block p,
+      .trust-block p,
+      .price-includes-block ul li {
+        font-size: 1.15rem;
+      }
+      .about-block h3 {
+        font-size: 1.25rem;
+      }
+      .about-block ul li,
+      .price-includes-block ul li {
+        padding-left: 1.75rem;
+      }
+      .about-block ul li::before,
+      .price-includes-block ul li::before {
+        width: 12px;
+        height: 7px;
+        top: 0.5em;
+      }
+      .contact-block .map-wrap iframe {
+        height: 200px;
+      }
+      .contact-block .map-link {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="content">
+      <section class="intro-block">
+        <h1>Профессиональный пирсинг в городе Мозыре. Студия <span class="brand-name">UltraMarin</span>.</h1>
+        <a href="https://dikidi.net/1655907?p=0.pi" class="btn-record" target="_blank" rel="noopener">Записаться</a>
+        <p class="subtitle">Проколы любой сложности с профессиональными украшениями из безопасных металлов (Титан, кобальт-хром, биосовместимое золото)</p>
+        <a href="#" class="btn-price">ПРАЙС <span class="brand-name">UltraMarine</span></a>
+      </section>
+
+      <section class="about-block" id="about">
+        <h2 class="wave-underline">О нас</h2>
+        <div class="about-intro">
+          <p class="lead"><span class="brand-name">UltraMarin</span> — это уникальное пространство, где мы создаём красоту с любовью и вниманием.</p>
+          <p><span class="nowrap">Наши мастера с медицинским образованием — это сердце студии <span class="brand-name">UltraMarin</span>.</span> Это настоящие профессионалы в своём деле, которые стремятся к идеальному результату, благодаря чему заслужили безупречную репутацию в индустрии пирсинга.</p>
+          <p>Нас считают лучшей студией пирсинга в городе Мозыре. Об этом говорят тысячи довольных клиентов, их отзывы и рекомендации за годы работы.</p>
+        </div>
+        <h3>No 1 по качеству, сервису и ассортименту</h3>
+        <ol>
+          <li>Самая оснащённая и современная студия пирсинга в городе Мозыре с многолетним опытом.</li>
+          <li>Большой выбор украшений для пирсинга из безопасных металлов.</li>
+          <li>Квалифицированные специалисты, которые проходят обучение на постоянной основе.</li>
+          <li>Широкий комплекс услуг: от подбора украшения до контроля заживления прокола.</li>
+        </ol>
+
+        <h3>Безопасность и комфорт</h3>
+        <ul>
+          <li>Единственная студия в городе с дорогостоящим профессиональным оборудованием для стерилизации. Студия оснащена профессиональным автоклавом Woson B-класса с трёхкратным вакуумированием и сушкой. Автоклав — это лучший аппарат для стерилизации в сфере пирсинга.</li>
+          <li>Работаем только одноразовыми стерильными иглами, которые вскрываются при вас и утилизируются сразу после процедуры.</li>
+          <li>В работе используем только качественные украшения из безопасных металлов.</li>
+          <li>Ведём до полного заживления и курируем в социальных сетях каждого клиента нашей студии.</li>
+        </ul>
+      </section>
+
+      <section class="masters-block" id="masters">
+        <h2 class="wave-underline">Мастера студии</h2>
+        <p>Квалифицированные специалисты с большим количеством работ и положительных отзывов.</p>
+        <p>В студии работают два мастера пирсинга.</p>
+
+        <p class="master-name">Марина Субач</p>
+        <p>Основатель студии <span class="brand-name">UltraMarin</span> в городе Мозыре, мастер пирсинга с медицинским образованием. Участник Первой и Второй Конференции Сообщества профессионального пирсинга Беларуси; участник Марафонов по пирсингу Ассоциации профессиональных пирсеров РуАПП. На постоянной основе проходит обучение, мастер-классы у самых топовых мастеров нашей страны и не только. Обожает создавать безупречные сеты украшений. Влюбляет в пирсинг каждого с 2021 года.</p>
+        <p>Любимые виды пирсинга: трагус, дейс, интимный женский пирсинг.</p>
+
+        <p class="master-name">Юлия</p>
+        <p>Мастер пирсинга с медицинским образованием, который с иглами на «ты». В 2023 году прошла полный курс обучения на базе студии и сразу приступила к работе.</p>
+        <p>В своей работе руководствуется в первую очередь безопасностью и качеством. Каждый прокол — это про точность, эстетику и заботу о каждом клиенте.</p>
+      </section>
+
+      <section class="trust-block" id="trust">
+        <h2 class="wave-underline">Нам доверяют</h2>
+        <p>Мы делаем наших клиентов роскошнее, блистательнее и подчёркиваем их индивидуальность.</p>
+      </section>
+
+      <section class="price-includes-block" id="price-includes">
+        <h2 class="wave-underline">В стоимость процедуры прокола входит:</h2>
+        <ul>
+          <li>Предварительная консультация, оценка запросов, противопоказаний и факторов риска</li>
+          <li>Осмотр анатомии и выбор места прокола</li>
+          <li>Создание будущего пирсинг-образа и подбор индивидуальных украшений</li>
+          <li>Подбор методов ухода и подробная инструкция о том, как обеспечить комфортное заживление</li>
+          <li>Подготовка и стерилизация украшений, расходников</li>
+          <li>Процедура прокола</li>
+          <li>Бесплатное курирование в социальных сетях до полного заживления</li>
+        </ul>
+      </section>
+
+      <section class="legal-links-block">
+        <a href="#">Публичная оферта</a>
+        <a href="#">Защита персональных данных</a>
+      </section>
+
+      <section class="contact-block">
+        <p>г. <a href="https://yandex.ru/maps/?text=Мозырь" target="_blank" rel="noopener">Мозырь</a>, улица <a href="https://yandex.ru/maps/?text=Мозырь+Малинина+2А" target="_blank" rel="noopener">Малинина</a>, <a href="https://yandex.ru/maps/?text=Мозырь+Малинина+2А" target="_blank" rel="noopener">2 А</a></p>
+        <p><a href="https://dikidi.net/1655907?p=0.pi" target="_blank" rel="noopener">10:00–19:00</a> по предварительной <a href="https://dikidi.net/1655907?p=0.pi" target="_blank" rel="noopener">записи</a></p>
+        <div class="map-wrap">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=29.246%2C52.051&z=16&l=map&pt=29.246,52.051" allowfullscreen="true" title="Карта: Мозырь, ул. Малинина, 2А"></iframe>
+          <a class="map-overlay" href="https://yandex.by/maps/-/CPqvIVMS" target="_blank" rel="noopener" aria-label="Открыть профиль в Яндекс.Картах"></a>
+        </div>
+        <a class="map-link" href="https://yandex.by/maps/-/CPqvIVMS" target="_blank" rel="noopener">Открыть в Яндекс.Картах →</a>
+        <div class="social-links">
+          <a class="social-link" href="https://www.instagram.com/ultramarin_mozyr?igsh=MTd2Ym55OWttYXYxdA%3D%3D" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Telegram
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="Viber">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Viber
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
